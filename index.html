@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c27">
+  <meta name="description" content="A little Christmas surprise made especially for Ayush.">
+  <title>A Christmas Surprise for Ayush</title>
+  <style>
+    :root { color-scheme: dark; --cream: #fff5df; --gold: #f6d38a; --green: #17483b; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; display: grid; place-items: center; overflow: hidden;
+      padding: 24px; color: var(--cream); font-family: Georgia, 'Times New Roman', serif;
+      background: radial-gradient(ellipse at 50% 20%, #285949 0%, #102c27 58%, #091d1b 100%);
+    }
+    .snow, .snow::before, .snow::after {
+      position: fixed; inset: -100vh 0 0; pointer-events: none;
+      background-image: radial-gradient(2px 2px at 20px 30px, #fff9 50%, transparent 55%),
+        radial-gradient(1.5px 1.5px at 90px 120px, #fff8 50%, transparent 55%),
+        radial-gradient(2px 2px at 160px 70px, #fff9 50%, transparent 55%);
+      background-size: 200px 200px; animation: snowfall 18s linear infinite;
+    }
+    .snow::before, .snow::after { content: ''; inset: 0; animation-duration: 25s; background-position: 70px 20px; }
+    .snow::after { animation-duration: 32s; background-position: 130px 60px; }
+    @keyframes snowfall { to { transform: translateY(100vh); } }
+    main {
+      position: relative; width: min(100%, 540px); padding: clamp(30px, 7vw, 58px) clamp(24px, 7vw, 58px);
+      text-align: center; border: 1px solid #f6d38a66; border-radius: 28px;
+      background: linear-gradient(145deg, #fffaf014, #fffaf006); box-shadow: 0 24px 90px #0005;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow { margin: 0 0 20px; color: var(--gold); font: 600 .75rem/1.4 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .tree { margin: 0 auto 18px; font-size: 4rem; line-height: 1; filter: drop-shadow(0 5px 14px #f6d38a55); }
+    h1 { margin: 0; font-size: clamp(2.5rem, 11vw, 4.1rem); font-weight: 400; line-height: 1.05; }
+    h1 span { color: var(--gold); font-style: italic; }
+    .intro { max-width: 360px; margin: 20px auto 28px; color: #f6f0e2cc; font: 1rem/1.7 system-ui, sans-serif; }
+    button {
+      min-height: 50px; padding: 0 25px; border: 0; border-radius: 999px; color: #18372e;
+      background: linear-gradient(135deg, #ffe7ad, #edbd62); font: 700 .95rem system-ui, sans-serif;
+      cursor: pointer; box-shadow: 0 8px 25px #edbd6240; transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px #edbd6260; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .message { display: none; margin: 25px 0 0; padding-top: 23px; border-top: 1px solid #f6d38a55; animation: appear .6s ease both; }
+    .message.open { display: block; }
+    .message p { margin: 0; font-size: 1.15rem; line-height: 1.8; }
+    .signoff { margin-top: 17px !important; color: var(--gold); font-size: 1rem !important; font-style: italic; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .footer { margin: 25px 0 0; color: #fff9; font: .75rem system-ui, sans-serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">A little holiday magic</p>
+    <div class="tree" aria-hidden="true">🎄</div>
+    <h1>For <span>Ayush</span></h1>
+    <p class="intro">Ek chhota sa Christmas surprise, sirf tumhare liye.</p>
+    <button id="reveal" type="button" aria-expanded="false" aria-controls="message">Surprise kholo <span aria-hidden="true">🎁</span></button>
+    <section id="message" class="message" aria-live="polite">
+      <p>Ayush, tumhari zindagi khushiyon, pyaar aur dher saari khoobsurat yaadon se bhari rahe. Aaj ka din tumhare liye utna hi khaas ho jitne tum ho.</p>
+      <p class="signoff">Merry Christmas! ✨</p>
+    </section>
+    <p class="footer">Made with a little Christmas magic</p>
+  </main>
+  <script>
+    const button = document.querySelector('#reveal');
+    const message = document.querySelector('#message');
+    button.addEventListener('click', () => {
+      const isOpen = message.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.innerHTML = isOpen
+        ? 'Surprise band karo <span aria-hidden="true">✦</span>'
+        : 'Surprise kholo <span aria-hidden="true">🎁</span>';
+    });
+  </script>
+</body>
+</html>
